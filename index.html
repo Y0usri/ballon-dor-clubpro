@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballon d'Or Club Pro FC26 — La Cérémonie</title>
+<meta name="claude:search" content="Cérémonie de remise de prix façon Ballon d'Or pour un club pro de jeu vidéo de football. On fait défiler la page pour révéler, distinction par distinction, le podium et le vainqueur, avec GIFs, confettis et effets sonores. Ambiance de stade nocturne, typographie or.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#f5c84c; --gold2:#fff0b8; --gold3:#b8860b;
+  --bg:#04060c; --ink:#eef2ff; --muted:#8b93a7;
+  --card:#111727; --line:rgba(255,255,255,.08);
+  --accent:var(--gold);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3,.display{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;margin:0}
+
+/* ---------- Fond stade ---------- */
+#bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 115%, rgba(30,160,80,.28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(245,200,76,.10), transparent 70%),
+    linear-gradient(#04060c,#070b16 60%,#05080f);}
+.beam{position:absolute;top:-20vh;width:28vw;height:140vh;opacity:.10;filter:blur(8px);
+  background:linear-gradient(to bottom, rgba(255,255,230,.9), transparent 75%);
+  transform-origin:top center;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.beam.l{left:2vw;animation:sweepL 9s ease-in-out infinite alternate}
+.beam.r{right:2vw;animation:sweepR 11s ease-in-out infinite alternate}
+@keyframes sweepL{from{transform:rotate(-28deg)}to{transform:rotate(8deg)}}
+@keyframes sweepR{from{transform:rotate(28deg)}to{transform:rotate(-8deg)}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff5,transparent),radial-gradient(1px 1px at 85% 60%,#fff7,transparent),radial-gradient(1px 1px at 10% 85%,#fff5,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff4,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ---------- Intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:24px;
+  background:radial-gradient(circle at 50% 40%, #151c30 0%, #04060c 70%);transition:opacity .8s ease, visibility .8s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .ball{font-size:72px;animation:spin 6s linear infinite;filter:drop-shadow(0 0 30px rgba(245,200,76,.6))}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro p{color:var(--muted);max-width:460px;line-height:1.5;margin:0}
+.btn{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.08em;border:0;cursor:pointer;padding:18px 38px;border-radius:999px;color:#1b1300;
+  background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,var(--gold3));box-shadow:0 10px 40px rgba(245,200,76,.35),inset 0 1px 0 #fff8;transition:transform .2s, box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 50px rgba(245,200,76,.5)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;
+  background:linear-gradient(#04060ce6,#04060c00);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#hud b{color:var(--gold);font-weight:800}
+#hud .right{display:flex;gap:14px;align-items:center}
+#mute{background:#ffffff10;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));z-index:51;box-shadow:0 0 12px var(--gold)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 40px;gap:18px}
+.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(3.4rem,14vw,11rem);line-height:.9;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 40px rgba(245,200,76,.25))}
+.hero h2{font-size:clamp(1.4rem,4vw,2.6rem);letter-spacing:.12em}
+.stats{display:flex;gap:clamp(14px,4vw,48px);margin-top:16px;flex-wrap:wrap;justify-content:center}
+.stat{display:flex;flex-direction:column;align-items:center}
+.stat .display{font-size:clamp(2rem,6vw,3.4rem);color:var(--gold)}
+.stat span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cue{margin-top:40px;color:var(--muted);font-size:13px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue i{display:block;width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- Actes ---------- */
+.act{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;gap:14px}
+.act .n{font-family:Anton;font-size:clamp(1rem,2.4vw,1.4rem);letter-spacing:.6em;color:var(--gold);opacity:0;transform:translateY(20px);transition:all .9s ease}
+.act h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.95;opacity:0;letter-spacing:.3em;filter:blur(12px);transition:all 1.2s cubic-bezier(.2,.8,.2,1) .15s}
+.act p{color:var(--muted);max-width:520px;opacity:0;transition:opacity 1s ease .6s}
+.act.in .n{opacity:1;transform:none}
+.act.in h2{opacity:1;letter-spacing:.02em;filter:none}
+.act.in p{opacity:1}
+
+/* ---------- Distinctions ---------- */
+.award{position:relative;height:460vh}
+.award.gold{height:700vh}
+.stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:64px 14px 20px;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s;
+  background:radial-gradient(circle at 50% 55%, color-mix(in srgb,var(--accent) 22%, transparent), transparent 60%)}
+.award.s5 .stage::before{opacity:1}
+.head{text-align:center;opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.award.s1 .head{opacity:1;transform:none}
+.num{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent)}
+.title{font-size:clamp(2rem,6.2vw,4.6rem);line-height:1;margin:6px 0 8px}
+.quip{color:var(--muted);font-style:italic;font-size:clamp(.9rem,1.8vw,1.1rem);max-width:640px;margin:0 auto}
+
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,22px);width:100%;max-width:980px}
+.spot{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.spot.first{flex:1.5;order:2}.spot.second{order:1}.spot.third{order:3}
+.block{width:100%;border-radius:12px 12px 0 0;display:flex;justify-content:center;padding-top:8px;font-family:Anton;font-size:clamp(1.4rem,3.5vw,2.4rem);color:#ffffff30;
+  background:linear-gradient(#26304a,#0c111d);border:1px solid var(--line);border-bottom:0;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.9,.3,1.2)}
+.first .block{height:12vh;background:linear-gradient(color-mix(in srgb,var(--accent) 45%,#26304a),#0c111d);color:#ffffff55}
+.second .block{height:8vh;transition-delay:.1s}.third .block{height:5vh;transition-delay:.2s}
+.award.s1 .block{transform:none}
+
+.card{width:100%;border-radius:18px;padding:clamp(10px,1.6vw,16px);text-align:center;margin-bottom:10px;
+  background:linear-gradient(160deg,#1a2238,#0a0e19);border:1px solid var(--line);box-shadow:0 20px 50px #0008;
+  opacity:0;transform:translateY(50px) scale(.85);transition:all .8s cubic-bezier(.2,.9,.3,1.25)}
+.rank{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.pname{font-family:Anton;font-size:clamp(1.05rem,2.8vw,2rem);line-height:1.05;margin:6px 0 2px;word-break:break-word}
+.pname small{display:block;font-family:Inter;font-size:.45em;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+.pvotes{font-size:12px;color:var(--accent);font-weight:600}
+.award.s2 .third .card,.award.s3 .second .card{opacity:1;transform:none}
+.card.empty .pname{color:#ffffff40}
+
+/* carte vainqueur */
+.first .card{opacity:0;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.award.s1 .first .card{opacity:1;transform:none}
+.media{position:relative;height:clamp(110px,25vh,270px);border-radius:12px;overflow:hidden;background:#05070d;margin-bottom:10px}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0;transition:opacity .5s;z-index:2}
+.qmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:clamp(4rem,12vh,8rem);color:var(--accent);
+  text-shadow:0 0 40px var(--accent);animation:pulse 1.6s ease-in-out infinite;transition:opacity .4s}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+.wtext{min-height:3.6em;display:flex;flex-direction:column;justify-content:center}
+.wname{font-family:Anton;font-size:clamp(1.6rem,4.6vw,3.4rem);line-height:1;opacity:0;transform:scale(2.4);filter:blur(10px);transition:all .7s cubic-bezier(.2,.9,.3,1.3);
+  background:linear-gradient(180deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wname small{display:block;font-family:Inter;font-size:.32em;letter-spacing:.08em;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.wsus{font-size:clamp(.9rem,2vw,1.15rem);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.wsus,.wname,.wv{grid-area:1/1}
+.wtext{display:grid;place-items:center}
+.wv{opacity:0}
+/* stage 4 : roulement de tambour */
+.award.s4 .media .drum{opacity:1}
+.award.s4 .qmark{opacity:0;animation:none;visibility:hidden}
+.award.s4:not(.s5) .first .card{animation:shake .12s linear infinite}
+.award.gold.s4:not(.s5) .first .card{animation:shake .09s linear infinite}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-.6deg)}50%{transform:translate(2px,-1px) rotate(.6deg)}75%{transform:translate(-1px,-2px)}100%{transform:translate(1px,2px)}}
+/* stage 5 : révélation */
+.award.s5 .media .drum{opacity:0}
+.award.s5 .media .player{opacity:1}
+.award.s5 .wsus{opacity:0}
+.award.s5 .wname{opacity:1;transform:none;filter:none}
+.award.s5 .first .card{box-shadow:0 0 0 2px var(--accent),0 0 80px color-mix(in srgb,var(--accent) 45%,transparent);animation:winpop .9s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes winpop{0%{transform:scale(.9) rotateY(90deg)}100%{transform:none}}
+.wvotes{font-weight:800;color:var(--accent);font-size:14px;letter-spacing:.1em;opacity:0;transition:opacity .6s .5s}
+.award.s5 .wvotes{opacity:1}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:900px;min-height:30px}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);color:var(--muted);opacity:0;transform:translateY(10px);transition:all .5s}
+.chip b{color:var(--ink)}
+.chip.top{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent)}
+.award.s5 .chip{opacity:1;transform:none}
+
+.hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);transition:opacity .5s;animation:hintb 2s ease-in-out infinite}
+@keyframes hintb{50%{transform:translateY(4px);opacity:.6}}
+.award.s5 .hint{opacity:0}
+
+/* thèmes */
+.award.zip{--accent:#9ccc3c}
+.award.zip .title::after{content:" 🥔"}
+.award.gold{--accent:#ffd34d}
+.award.gold .title{font-size:clamp(2.6rem,8vw,6.4rem);background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.award.bot{--accent:#5fd4ff}
+
+/* flash blanc */
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:70}
+#flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+
+/* ---------- Finale ---------- */
+.finale{padding:16vh 20px 20vh;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center}
+.finale h2{font-size:clamp(2.6rem,8vw,6rem);background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.king{font-size:clamp(1.1rem,2.6vw,1.6rem);max-width:760px;line-height:1.5}
+.king b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;width:100%;max-width:1100px}
+.pal{background:linear-gradient(160deg,#161d31,#0a0e19);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;opacity:0;transform:translateY(30px);transition:all .6s ease}
+.pal.in{opacity:1;transform:none}
+.pal .t{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.pal .w{font-family:Anton;font-size:1.5rem;margin-top:4px}
+.pal .v{font-size:12px;color:var(--gold)}
+.pal.zipc .w{color:#9ccc3c}.pal.goldc{border-color:var(--gold);box-shadow:0 0 30px #f5c84c30}.pal.goldc .w{color:var(--gold)}
+.board{width:100%;max-width:760px;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:150px 1fr 40px;align-items:center;gap:12px;text-align:left}
+.row .n{font-family:Anton;font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .track{height:14px;background:#ffffff0a;border-radius:99px;overflow:hidden}
+.row .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.row .c{font-family:Anton;color:var(--gold);font-size:1.2rem}
+.sub{color:var(--muted);letter-spacing:.3em;text-transform:uppercase;font-size:13px;margin-top:30px}
+.outro{color:var(--muted);margin-top:50px;font-size:14px}
+.replay{margin-top:10px}
+
+@media (max-width:640px){
+  .row{grid-template-columns:100px 1fr 30px}
+  .rank{letter-spacing:.15em;font-size:10px}
+  .pvotes{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .beam,.stars,.qmark{animation:none}
+  .award.s4:not(.s5) .first .card{animation:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="bg"><div class="stars"></div><div class="beam l"></div><div class="beam r"></div></div>
+<canvas id="confetti"></canvas>
+<div id="flash"></div>
+<div id="bar"></div>
+
+<div id="intro">
+  <div class="ball">⚽</div>
+  <div class="kicker">Club Pro · EA FC26</div>
+  <h1 class="display" style="font-size:clamp(2.4rem,8vw,5rem)">La Cérémonie</h1>
+  <p>Les votes sont tombés. 22 distinctions, une seule vérité.<br>Monte le son, et scrolle doucement… très doucement.</p>
+  <button class="btn" id="enter">🔊 Entrer dans le stade</button>
+  <button class="link" id="enterMute">Entrer sans le son</button>
+</div>
+
+<div id="hud">
+  <div>Ballon d'Or · <b>Club Pro FC26</b></div>
+  <div class="right"><span>Révélées <b id="count">0</b> / <span id="total">22</span></span><button id="mute" title="Couper / remettre le son">🔊</button></div>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="kicker">Saison FC26 · Édition 2026</div>
+    <h1>Ballon d'Or</h1>
+    <h2>du Club Pro</h2>
+    <div class="stats">
+      <div class="stat"><div class="display" id="stVoters">13</div><span>votants</span></div>
+      <div class="stat"><div class="display" id="stAwards">22</div><span>distinctions</span></div>
+      <div class="stat"><div class="display">1</div><span>Ballon d'Or</span></div>
+    </div>
+    <div class="cue"><i></i>Scrolle pour lancer la cérémonie</div>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   DONNÉES — résultats du Google Form (12 votants)
+   ========================================================= */
+const VOTERS = 13;
+const G = id => id.includes("/") ? id : `gifs/${id}.gif`;
+const DRUM_GIF = G("116seTvbXx07F6");
+
+const ACTS = {
+  1: {n:"Acte I", t:"Les distinctions qui piquent", p:"On commence en douceur. Ou pas. Les votes ont parlé, et certains ne vont pas aimer."},
+  2: {n:"Acte II", t:"L'esprit d'équipe", p:"Ceux qui font tourner le collectif… et ceux qu'on ne remercie jamais assez."},
+  3: {n:"Acte III", t:"Les rois du terrain", p:"Poste par poste, les meilleurs de la saison."},
+  4: {n:"Acte IV", t:"Les trophées suprêmes", p:"Le moment que tout le monde attend. Respire. On y est presque."}
+};
+
+const AWARDS = [
+  {act:1, cls:"bot", title:"Meilleur bot de l'année", quip:"Ils n'ont jamais raté un match. Jamais râlé non plus. Les vrais MVP ?", gif:"NWlBEcDW5evFS",
+   votes:[["Bot Hawa (Défenseuse)",6],["Bot Nowman (Milieu)",2],["Bot Joao (Tech Joao)",2],["Bot Gruber (Ailier Droit)",2],["Bot Kani (Gardienne)",1]]},
+  {act:1, title:"Le plus de sang-froid", quip:"Penalty à la 90e, manette qui tremble… sauf pour lui.", gif:"l0IypIkDXS5Aqx7iM",
+   votes:[["William",4],["Yousri",2],["Idris",2],["Ilies (La Fraude)",1],["Anthony",1],["Leith",1],["Sevo",1],["Dembouz",1]]},
+  {act:1, title:"Celui qui s'énerve le plus vite", quip:"La manette a survécu. Les murs, un peu moins.", gif:"tyttpGXNOGGQBjp5dmM",
+   votes:[["Yousri",4],["Ayoub",3],["Anthony",3],["Taishiro",2],["Sevo",1]]},
+  {act:1, title:"Le plus gros boucher", quip:"Tacles à retardement, fautes en série : les arbitres le connaissent par cœur. Les tibias adverses aussi.", gif:"gifs/pepe-casquero.gif",
+   votes:[["Hugo",8],["Ayoub",2],["Adam",1],["Sevo",1],["Thomas",1]]},
+  {act:1, title:"Le plus casse-couilles", quip:"Le micro ouvert le plus redouté du vocal.", gif:"AcWiIviYRnlwDMQGRb",
+   votes:[["Ayoub",6],["Hugo",3],["Taishiro",3],["Yousri",1]]},
+  {act:1, title:"Le plus perso", quip:"Il a 10 coéquipiers. Il ne le sait toujours pas.", gif:"BDi6L42ev3gkjYVtL1",
+   votes:[["Yousri",5],["Taishiro",3],["Ayoub",2],["Leith",1],["Sevo",1],["Ilies (La Fraude)",1]]},
+
+  {act:2, title:"Le plus collectif", quip:"La passe avant le but. Toujours.", gif:"MFPOZHh3PRsq0VJm8t",
+   votes:[["William",5],["Thomas",3],["Anthony",3],["Leith",1],["Mathis",1]]},
+  {act:2, title:"Le plus polyvalent", quip:"Défense, milieu, attaque… et même dans les cages si besoin.", gif:"328SjYlBZ2PoHRZNs4",
+   votes:[["Anthony",4],["Thomas",2],["Ilies (La Fraude)",2],["Hugo",2],["Sevo",1],["William",1],["Idris",1]]},
+  {act:2, title:"Le plus régulier en stats", quip:"Match après match, les stats tombent. Une machine.", gif:"hd6r1wKr6O5jBrCrJl",
+   votes:[["Yousri",4],["William",3],["Thomas",2],["Anthony",2],["Leith",2]]},
+  {act:2, title:"Le plus sous-coté", quip:"L'homme de l'ombre. Ce soir, il mérite la lumière.", gif:"3NshAG63gp1bzPHLcx",
+   votes:[["Hugo",4],["Sevo",2],["Thomas",2],["Idris",1],["Dembouz",1],["En fragment de délire",1],["Ilies (La Fraude)",1],["Yousri",1]]},
+  {act:2, title:"Le plus indispensable", quip:"Sans lui, l'équipe ne tourne pas. Point.", gif:"rv97NMzfbIBE8YrTRP",
+   votes:[["William",6],["Thomas",5],["Sevo",1],["Yousri",1]]},
+  {act:2, title:"Le meilleur capitaine", quip:"Le brassard, la voix, le leadership.", gif:"xWj0Tfj66sVH6t7aB3",
+   votes:[["William",10],["Ayoub",1],["Adam",1],["Sevo",1]]},
+  {act:2, title:"Le meilleur en mode « Tous »", quip:"Quand il prend le contrôle de toute l'équipe, c'est un vrai coach, manette en main.", gif:"gEBpc91Cz8up57xA4o",
+   votes:[["William",10],["Sevo",2],["Anthony",1]]},
+
+  {act:3, title:"Le meilleur gardien", quip:"Le dernier rempart. Le mur.", gif:"ZFQmN0HLo9Jr3x6XnS",
+   votes:[["Anthony",9],["Thomas",1],["Sevo",1],["William",1],["Hugo",1]]},
+  {act:3, title:"Le meilleur défenseur", quip:"Personne ne passe. Personne.", gif:"G1YvYwmsOWrK8y6Hzh",
+   votes:[["William",6],["Thomas",4],["Dembouz",1],["Hugo",1],["Yousri",1]]},
+  {act:3, title:"Le meilleur milieu", quip:"Le métronome. Tout passe par lui.", gif:"X7wVKgZFNVuv82mMnk",
+   votes:[["Thomas",7],["Ilies (La Fraude)",3],["William",1],["Idris",1],["Sevo",1]]},
+  {act:3, title:"Le meilleur attaquant", quip:"Le cauchemar de toutes les défenses en ligne.", gif:"swQ1xw21jjM5IKmaRt",
+   votes:[["Yousri",5],["Leith",2],["Sevo",1],["Anthony",1],["Idris",1],["En fragment de délire",1],["Hugo",1],["Ayoub",1]]},
+  {act:3, title:"Le meilleur dribbleur", quip:"Les chevilles adverses s'en souviennent encore.", gif:"PVpIw5IWHlZ57kfAPa",
+   votes:[["Ilies (La Fraude)",6],["Leith",2],["Idris",1],["Anthony",1],["En fragment de délire",1],["Dembouz",1],["Mathis",1]]},
+  {act:3, title:"Le meilleur passeur", quip:"Une vista à 360°. Il voit des passes que personne ne voit.", gif:"d8eNm8dyFGYGHIPB4C",
+   votes:[["Idris",3],["Anthony",2],["Leith",2],["Ilies (La Fraude)",2],["William",1],["Thomas",1],["Yousri",1],["Hugo",1]]},
+  {act:3, title:"Le meilleur buteur", quip:"Il pousse le ballon au fond. C'est son métier.", gif:"e6aEef21BAqLxQEG2G",
+   votes:[["Yousri",9],["Taishiro",2],["Leith",1],["Idris",1]]},
+
+  {act:4, cls:"zip", title:"Ballon de Zipette", quip:"La distinction que personne ne veut. Ce soir, il y a un perdant…", gif:"iSxPmDWr97248",
+   votes:[["Ayoub",7],["Hugo",2],["Taishiro",2],["Adam",1],["Thomas",1]]},
+  {act:4, cls:"gold", title:"Ballon d'Or", quip:"Le trophée suprême. Le meilleur joueur de la saison FC26.", gif:"YoW1jRACETz6isLOzC",
+   votes:[["Yousri",5],["Thomas",2],["Ilies (La Fraude)",2],["William",1],["Sevo",1],["Dembouz",1],["Anthony",1]]}
+];
+
+/* =========================================================
+   OUTILS
+   ========================================================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function splitName(n){const m=n.match(/^(.*?)\s*\((.*)\)\s*$/);return m?{main:m[1],sub:m[2]}:{main:n,sub:""}}
+function nameHTML(n){const s=splitName(n);return esc(s.main)+(s.sub?`<small>${esc(s.sub)}</small>`:"")}
+function tiers(votes){const map=new Map();for(const [n,c] of votes){if(!map.has(c))map.set(c,[]);map.get(c).push(n)}return [...map.entries()].sort((a,b)=>b[0]-a[0]).map(([c,names])=>({c,names}))}
+const plural = c => c>1?"votes":"vote";
+function tierHTML(t){
+  if(!t) return `<div class="pname">—</div><div class="pvotes">&nbsp;</div>`;
+  const names = t.names.length<=3 ? t.names.map(nameHTML).join(`<small style="display:block;margin:2px 0">&amp;</small>`)
+                                  : `${t.names.length} joueurs<small>${t.names.map(n=>esc(splitName(n).main)).join(", ")}</small>`;
+  return `<div class="pname">${names}</div><div class="pvotes">${t.c} ${plural(t.c)}${t.names.length>1?" · ex æquo":""}</div>`;
+}
+
+/* =========================================================
+   CONSTRUCTION DE LA PAGE
+   ========================================================= */
+const main = $("#main");
+$("#total").textContent = AWARDS.length;
+$("#stAwards").textContent = AWARDS.length;
+$("#stVoters").textContent = VOTERS;
+let lastAct = 0;
+AWARDS.forEach((a,i)=>{
+  if(a.act!==lastAct){
+    lastAct=a.act; const A=ACTS[a.act];
+    main.insertAdjacentHTML("beforeend",`<section class="act"><div class="n">${A.n}</div><h2>${A.t}</h2><p>${A.p}</p></section>`);
+  }
+  const T = tiers(a.votes); a.tiers=T;
+  const win = T[0];
+  const winHTML = win.names.map(nameHTML).join(`<small>&amp;</small>`);
+  const sec = document.createElement("section");
+  sec.className = "award "+(a.cls||"");
+  sec.dataset.i = i;
+  sec.innerHTML = `
+  <div class="stage">
+    <div class="head">
+      <div class="num">Distinction ${String(i+1).padStart(2,"0")} / ${AWARDS.length}</div>
+      <h3 class="title display">${esc(a.title)}</h3>
+      <p class="quip">${esc(a.quip)}</p>
+    </div>
+    <div class="podium">
+      <div class="spot second"><div class="card"><div class="rank">2ᵉ place</div>${tierHTML(T[1])}</div><div class="block">2</div></div>
+      <div class="spot first">
+        <div class="card">
+          <div class="media">
+            <img class="drum" alt="" data-src="${DRUM_GIF}">
+            <img class="player" alt="" data-src="${G(a.gif)}">
+            <div class="qmark">?</div>
+          </div>
+          <div class="rank">${win.names.length>1?"Vainqueurs ex æquo":(a.cls==="zip"?"Le grand perdant":"Vainqueur")}</div>
+          <div class="wtext"><div class="wsus">Et le gagnant est…</div><div class="wname">${winHTML}</div></div>
+          <div class="wvotes">${win.c} ${plural(win.c)} sur ${VOTERS}</div>
+        </div>
+        <div class="block">1</div>
+      </div>
+      <div class="spot third"><div class="card"><div class="rank">3ᵉ place</div>${tierHTML(T[2])}</div><div class="block">3</div></div>
+    </div>
+    <div class="chips">${a.votes.map(([n,c],k)=>`<span class="chip ${c===win.c?"top":""}" style="transition-delay:${.6+k*.07}s"><b>${esc(splitName(n).main)}</b> · ${c}</span>`).join("")}</div>
+    <div class="hint">↓ Scrolle pour découvrir le 3ᵉ</div>
+  </div>`;
+  main.appendChild(sec);
+  a.el = sec; a.stage = 0;
+});
+
+/* Finale */
+const tally = {};
+AWARDS.forEach(a=>{ if(a.cls==="bot"||a.cls==="zip") return; a.tiers[0].names.forEach(n=>{const k=splitName(n).main;tally[k]=(tally[k]||0)+1}) });
+const board = Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+const maxT = board[0][1];
+const kings = board.filter(b=>b[1]===maxT).map(b=>b[0]);
+const bo = AWARDS.find(a=>a.cls==="gold").tiers[0].names.map(n=>splitName(n).main).join(" & ");
+const zip = AWARDS.find(a=>a.cls==="zip").tiers[0].names.map(n=>splitName(n).main).join(" & ");
+main.insertAdjacentHTML("beforeend",`
+<section class="finale" id="finale">
+  <div class="kicker">Fin de la cérémonie</div>
+  <h2>Le Palmarès</h2>
+  <p class="king">👑 <b>${esc(kings.join(" & "))}</b> repart avec le plus de distinctions (${maxT}).<br>
+  Mais le Ballon d'Or, lui, est pour <b>${esc(bo)}</b>. Et le Ballon de Zipette… pour ${esc(zip)}. 🥔</p>
+  <div class="grid">${AWARDS.map(a=>`<div class="pal ${a.cls==="zip"?"zipc":a.cls==="gold"?"goldc":""}"><div class="t">${esc(a.title)}</div><div class="w">${a.tiers[0].names.map(n=>esc(splitName(n).main)).join(" & ")}</div><div class="v">${a.tiers[0].c} ${plural(a.tiers[0].c)}</div></div>`).join("")}</div>
+  <div class="sub">Classement des distinctions</div>
+  <div class="board">${board.map(([n,c])=>`<div class="row"><div class="n">${esc(n)}</div><div class="track"><div class="fill" data-w="${c/maxT*100}"></div></div><div class="c">${c}</div></div>`).join("")}</div>
+  <p class="outro">Hors bots et Ballon de Zipette · ${VOTERS} votants · Merci à tous pour cette saison. Rendez-vous sur FC27. ⚽</p>
+  <button class="btn replay" onclick="location.reload()">↺ Revivre la cérémonie</button>
+</section>`);
+
+/* =========================================================
+   AUDIO (Web Audio, aucun fichier externe)
+   ========================================================= */
+let ac=null, master=null, noiseBuf=null, muted=false, drumGain=null;
+function initAudio(){
+  try{
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value=.7; master.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate);
+    const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }catch(e){ac=null}
+}
+const ok = ()=> ac && !muted;
+function noiseSrc(){const s=ac.createBufferSource();s.buffer=noiseBuf;s.loop=true;return s}
+function tone(f,t,dur,vol=.1,type="sawtooth",cut=2400,out=master){
+  const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
+  o.type=type;o.frequency.value=f;lp.type="lowpass";lp.frequency.value=cut;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.setValueAtTime(vol,t+Math.max(.03,dur-.08));g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(lp).connect(g).connect(out);o.start(t);o.stop(t+dur+.05);return o;
+}
+const SFX = {
+  whoosh(){ if(!ok())return; const t=ac.currentTime,n=noiseSrc(),bp=ac.createBiquadFilter(),g=ac.createGain();
+    bp.type="bandpass";bp.Q.value=1.4;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.35);bp.frequency.exponentialRampToValueAtTime(400,t+.75);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+.8);
+    n.connect(bp).connect(g).connect(master);n.start(t);n.stop(t+.85); },
+  pop(f=520){ if(!ok())return; const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type="triangle";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.7,t+.12);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.35);
+    o.connect(g).connect(master);o.start(t);o.stop(t+.4); this.kick(.25); },
+  kick(v=.6,when=0){ if(!ok())return; const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.3);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(master);o.start(t);o.stop(t+.45); },
+  drumroll(dur=6,heart=false){ if(!ok())return; this.stopDrum();
+    const t0=ac.currentTime; drumGain=ac.createGain(); drumGain.connect(master);
+    const step=.042, n=Math.floor(dur/step);
+    for(let i=0;i<n;i++){ const t=t0+i*step, s=noiseSrc(), hp=ac.createBiquadFilter(), g=ac.createGain();
+      hp.type="highpass";hp.frequency.value=900; const v=.04+.28*Math.min(1,i/(n*.8))*(i%2?.8:1);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+      s.connect(hp).connect(g).connect(drumGain);s.start(t,Math.random());s.stop(t+.06); }
+    if(heart){ for(let k=0;k<dur/0.9;k++){ this.kick(.7,k*.9); this.kick(.45,k*.9+.22);} }
+  },
+  stopDrum(){ if(drumGain&&ac){ drumGain.gain.cancelScheduledValues(ac.currentTime); drumGain.gain.setValueAtTime(0,ac.currentTime); drumGain=null; } },
+  crash(){ if(!ok())return; const t=ac.currentTime,n=noiseSrc(),hp=ac.createBiquadFilter(),g=ac.createGain();
+    hp.type="highpass";hp.frequency.value=4500;g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+    n.connect(hp).connect(g).connect(master);n.start(t);n.stop(t+2.3); this.kick(.9); },
+  fanfare(big=false){ if(!ok())return; const t=ac.currentTime+.05;
+    const seq=[[392,0,.13],[523.25,.13,.13],[659.25,.26,.13],[783.99,.39,.5]];
+    seq.forEach(([f,d,l])=>{tone(f,t+d,l,.09);tone(f*1.005,t+d,l,.06)});
+    const chord=big?[261.63,523.25,659.25,783.99,1046.5]:[523.25,659.25,783.99];
+    chord.forEach(f=>{tone(f,t+.9,big?2.4:1.4,.07);tone(f*.997,t+.9,big?2.4:1.4,.05,"square",1800)});
+    if(big){[[1046.5,1.9],[1318.5,2.1],[1568,2.3]].forEach(([f,d])=>tone(f,t+d,.6,.05,"triangle",4000));}
+  },
+  cheer(len=3){ if(!ok())return; const t=ac.currentTime;
+    [[900,.7,.2],[2200,.9,.1]].forEach(([f,q,v])=>{const n=noiseSrc(),bp=ac.createBiquadFilter(),g=ac.createGain();
+      bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.4);g.gain.setValueAtTime(v,t+len*.55);g.gain.linearRampToValueAtTime(0,t+len);
+      n.connect(bp).connect(g).connect(master);n.start(t);n.stop(t+len+.1);});
+    for(let i=0;i<len*22;i++){const ct=t+Math.random()*len*.85,s=noiseSrc(),hp=ac.createBiquadFilter(),g=ac.createGain();
+      hp.type="bandpass";hp.frequency.value=1200+Math.random()*1500;hp.Q.value=1.2;
+      g.gain.setValueAtTime(.0001,ct);g.gain.exponentialRampToValueAtTime(.12,ct+.002);g.gain.exponentialRampToValueAtTime(.0001,ct+.06);
+      s.connect(hp).connect(g).connect(master);s.start(ct,Math.random());s.stop(ct+.08);}
+  },
+  trombone(){ if(!ok())return; const t=ac.currentTime+.1;
+    [[293.66,0,.5],[277.18,.5,.5],[261.63,1,.5]].forEach(([f,d,l])=>tone(f,t+d,l,.13,"sawtooth",1100));
+    const o=tone(246.94,t+1.5,1.5,.13,"sawtooth",1100), lfo=ac.createOscillator(), lg=ac.createGain();
+    lfo.frequency.value=6;lg.gain.value=7;lfo.connect(lg).connect(o.frequency);lfo.start(t+1.6);lfo.stop(t+3.1);
+  },
+  boo(){ if(!ok())return; const t=ac.currentTime+.2;
+    [110,131,147,165].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter(),l=ac.createOscillator(),lg=ac.createGain();
+      o.type="sawtooth";o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.85,t+2.4);
+      lp.type="lowpass";lp.frequency.value=600;l.frequency.value=4+i;lg.gain.value=4;l.connect(lg).connect(o.frequency);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.5);g.gain.linearRampToValueAtTime(0,t+2.5);
+      o.connect(lp).connect(g).connect(master);o.start(t);l.start(t);o.stop(t+2.6);l.stop(t+2.6);});
+  }
+};
+
+/* =========================================================
+   CONFETTIS
+   ========================================================= */
+const cv=$("#confetti"), cx=cv.getContext("2d"); let parts=[], raf=null;
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener("resize",resize);resize();
+function confetti({x=innerWidth/2,y=innerHeight/2,n=140,colors=["#f5c84c","#fff0b8","#ffffff","#b8860b","#4ade80"],emoji=null,rain=false,power=14}={}){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, v=Math.random()*power+4;
+    parts.push(rain?{x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:Math.random()*3+2,
+      r:Math.random()*6.3,vr:(Math.random()-.5)*.3,s:emoji?22+Math.random()*14:6+Math.random()*6,c:colors[i%colors.length],e:emoji?emoji[i%emoji.length]:null,life:1}
+     :{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,s:emoji?22+Math.random()*12:6+Math.random()*7,c:colors[i%colors.length],e:emoji?emoji[i%emoji.length]:null,life:1});
+  }
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.y<innerHeight+60&&p.life>0);
+  for(const p of parts){
+    p.vx*=.985;p.vy=p.vy*.985+.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
+    if(p.e){cx.font=`${p.s}px serif`;cx.fillText(p.e,-p.s/2,p.s/2)}
+    else{cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*(.5+Math.abs(Math.sin(p.r*2))))}
+    cx.restore();
+  }
+  raf = parts.length? requestAnimationFrame(tick) : (cx.clearRect(0,0,innerWidth,innerHeight),null);
+}
+function flash(){const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}
+
+/* =========================================================
+   SCROLL → ÉTAPES DE RÉVÉLATION
+   ========================================================= */
+const HINTS = ["","↓ Scrolle pour découvrir le 3ᵉ","↓ Scrolle pour le 2ᵉ","↓ Et maintenant… le vainqueur","🥁 Roulement de tambour… scrolle encore",""];
+const TH = [0.03,0.22,0.40,0.58,0.80];
+let revealed=0;
+function advance(a,s){
+  const prev=a.stage; a.stage=s;
+  for(let k=1;k<=s;k++) a.el.classList.add("s"+k);
+  const hint=$(".hint",a.el); hint.textContent=HINTS[s]||"";
+  const zip=a.cls==="zip", gold=a.cls==="gold";
+  if(s===5){
+    SFX.stopDrum(); revealed++; $("#count").textContent=revealed;
+    const r=$(".first .card",a.el).getBoundingClientRect(), cx0=r.left+r.width/2, cy0=r.top+r.height/2;
+    if(zip){ SFX.trombone(); SFX.boo(); confetti({rain:true,n:60,emoji:["🍅","🥔","💩","👎"]}); }
+    else{
+      flash(); SFX.crash(); SFX.fanfare(gold); SFX.cheer(gold?5:3);
+      confetti({x:cx0,y:cy0,n:gold?260:150,power:gold?20:14});
+      if(gold){ confetti({rain:true,n:220}); setTimeout(()=>confetti({x:innerWidth*.2,y:innerHeight*.4,n:120}),700); setTimeout(()=>confetti({x:innerWidth*.8,y:innerHeight*.4,n:120}),1200); setTimeout(()=>confetti({rain:true,n:160,emoji:["🏆","⚽","👑"]}),1600); }
+    }
+  } else if(s===4){ SFX.drumroll(gold?9:6, gold); }
+  else if(s===3){ SFX.pop(660); }
+  else if(s===2){ SFX.pop(440); }
+  else if(s===1 && prev===0){ SFX.whoosh(); }
+}
+function lazy(a){ if(a.loaded) return; a.loaded=true; a.el.querySelectorAll("img[data-src]").forEach(img=>img.src=img.dataset.src); }
+let ticking=false;
+function onScroll(){
+  ticking=false;
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $("#bar").style.width=(scrollY/h*100)+"%";
+  for(const a of AWARDS){
+    const r=a.el.getBoundingClientRect();
+    if(r.top<innerHeight*2.5) lazy(a);
+    if(r.top>innerHeight||r.bottom<0) continue;
+    const p=-r.top/(r.height-innerHeight);
+    let s=0; TH.forEach((t,k)=>{ if(p>=t) s=k+1 });
+    if(s>a.stage) advance(a,s);
+  }
+}
+addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(onScroll)} },{passive:true});
+
+/* actes + finale : apparition */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
+  const el=e.target;
+  if(el.classList.contains("act")){ el.classList.add("in"); SFX.whoosh(); }
+  if(el.id==="finale"){
+    el.querySelectorAll(".pal").forEach((p,i)=>setTimeout(()=>p.classList.add("in"),i*90));
+    setTimeout(()=>el.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),AWARDS.length*90);
+    SFX.fanfare(false); confetti({rain:true,n:120});
+  }
+  io.unobserve(el);
+}),{threshold:.45});
+document.querySelectorAll(".act").forEach(el=>io.observe(el));
+io.observe($("#finale"));
+
+/* =========================================================
+   INTRO + SON
+   ========================================================= */
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+scrollTo(0,0);
+function enter(sound){
+  if(sound){ initAudio(); ac&&ac.resume(); } else { muted=true; $("#mute").textContent="🔇"; }
+  $("#intro").classList.add("gone"); document.body.classList.remove("locked");
+  SFX.whoosh(); onScroll();
+}
+$("#enter").onclick=()=>enter(true);
+$("#enterMute").onclick=()=>enter(false);
+$("#mute").onclick=()=>{
+  if(!ac){ initAudio(); muted=false; }
+  else muted=!muted;
+  if(muted) SFX.stopDrum();
+  if(master) master.gain.value = muted?0:.7;
+  $("#mute").textContent=muted?"🔇":"🔊";
+};
+</script>
+</body>
+</html>
