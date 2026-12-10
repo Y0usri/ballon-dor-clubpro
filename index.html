@@ -370,7 +370,7 @@ AWARDS.forEach((a,i)=>{
 
 /* Finale */
 const tally = {};
-AWARDS.forEach(a=>{ if(a.cls==="bot"||a.cls==="zip") return; a.tiers[0].names.forEach(n=>{const k=splitName(n).main;tally[k]=(tally[k]||0)+1}) });
+AWARDS.forEach(a=>{ if(a.cls==="bot") return; a.tiers[0].names.forEach(n=>{const k=splitName(n).main;tally[k]=(tally[k]||0)+1}) });
 const board = Object.entries(tally).sort((a,b)=>b[1]-a[1]);
 const maxT = board[0][1];
 const kings = board.filter(b=>b[1]===maxT).map(b=>b[0]);
@@ -385,7 +385,7 @@ main.insertAdjacentHTML("beforeend",`
   <div class="grid">${AWARDS.map(a=>`<div class="pal ${a.cls==="zip"?"zipc":a.cls==="gold"?"goldc":""}"><div class="t">${esc(a.title)}</div><div class="w">${a.tiers[0].names.map(n=>esc(splitName(n).main)).join(" & ")}</div><div class="v">${a.tiers[0].c} ${plural(a.tiers[0].c)}</div></div>`).join("")}</div>
   <div class="sub">Classement des distinctions</div>
   <div class="board">${board.map(([n,c])=>`<div class="row"><div class="n">${esc(n)}</div><div class="track"><div class="fill" data-w="${c/maxT*100}"></div></div><div class="c">${c}</div></div>`).join("")}</div>
-  <p class="outro">Hors bots et Ballon de Zipette · ${VOTERS} votants · Merci à tous pour cette saison. Rendez-vous sur FC27. ⚽</p>
+  <p class="outro">Ballon de Zipette compris, hors bots · ${VOTERS} votants · Merci à tous pour cette saison. Rendez-vous sur FC27. ⚽</p>
   <button class="btn replay" onclick="location.reload()">↺ Revivre la cérémonie</button>
 </section>`);
 
